@@ -164,3 +164,5 @@
   .sidebar nav button{font-size:.61rem}
   .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+#cloud-lock-versions .cloud-file-details{overflow-wrap:anywhere;text-align:left}#cloud-lock-versions .cloud-fallback{text-align:left}#cloud-lock-versions .cloud-fallback p{margin:8px 0}#cloud-lock-status{overflow-wrap:anywhere}#cloud-lock-versions input[type=file]{font-size:14px!important}

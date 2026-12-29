@@ -1,22 +1,31 @@
-SALDO 1.2 + ONEDRIVE — FINANZAS PERSONALES
+SALDO 1.2.1 + ONEDRIVE — FINANZAS PERSONALES
 ================================
 Aplicación web progresiva (PWA): Windows e iPhone, con sincronización opcional de la bóveda cifrada en tu OneDrive personal. No usa un servidor propio de datos financieros.
 
 Si ya utilizabas Saldo 1.0, descarga una copia cifrada antes de actualizar. Conserva la misma URL HTTPS y sustituye los archivos estáticos por los de esta versión. Cierra y vuelve a abrir la aplicación; si sigue mostrando la interfaz anterior, recarga tras unos segundos hasta que aparezca Gestión > OneDrive. No borres los datos del navegador.
 
-ACTUALIZACIÓN DESDE SALDO 1.1
+ACTUALIZACIÓN DESDE SALDO 1.1 O 1.2
 ----------------------------
 Esta actualización conserva la estructura cifrada de la bóveda y la configuración de OneDrive; no requiere un registro nuevo en Microsoft Entra, nuevas autorizaciones ni ningún servicio de pago. No borres datos del navegador ni archivos de OneDrive.
 
 1. Antes de actualizar, en los dos dispositivos usa Gestión > Privacidad y copias > Descargar copia cifrada, y guarda cada archivo con un nombre que identifique el dispositivo.
 2. En el repositorio de GitHub que ya usa Vercel, sustituye los archivos por los del ZIP descomprimido en la raíz (NO subas el ZIP, ni extractos ni copias cifradas). No abras un segundo proyecto: conserva la dirección de producción original.
-3. Espera al despliegue. Cierra y vuelve a abrir Saldo o recarga dos veces. Debe aparecer v1.2.0 en el pie de la pantalla de bloqueo y en Gestión > OneDrive. La caché sin conexión se actualiza sin modificar IndexedDB.
+3. Espera al despliegue. Cierra y vuelve a abrir Saldo o recarga dos veces. Debe aparecer v1.2.1 en el pie de la pantalla de bloqueo y en Gestión > OneDrive. La caché sin conexión se actualiza sin modificar IndexedDB.
 4. Si el ordenador tiene el historial correcto, comprueba ahí el estado de OneDrive. Si aparece conflicto, elige Conservar mi versión (después de verificar la copia local). Espera a que termine. En el iPhone, abre Gestión > OneDrive y elige Usar versión en la revisión remota más reciente y verificada. Si las bóvedas se crearon separadamente, introduce la contraseña de la bóveda del ordenador cuando se solicite.
 5. Comprueba las cifras y los movimientos. Haz un movimiento ficticio en un dispositivo, espera a Sincronizado, y prueba que aparece en el otro. Elimina el movimiento de prueba y sincroniza.
 
 Si Microsoft omite la URL de descarga, Saldo consulta varias rutas de metadatos de Microsoft Graph, sin ampliar permisos, hasta encontrar una URL válida. Si sigue sin devolverla, la revisión se conserva. Abre el apartado «¿No se puede descargar una versión?» en el conflicto: consulta el nombre exacto de la revisión, descarga ese archivo .saldo original desde tu OneDrive (Apps/Aplicaciones > Saldo) y selecciónalo en la aplicación. Saldo verifica su huella cifrada y solicita la contraseña de la bóveda elegida si es diferente. No borres ni renombres los archivos de OneDrive. Esta alternativa manual permite resolver el conflicto; si Graph no proporciona una URL válida en futuras actualizaciones, puede volver a ser necesario usarla.
 
 Interfaz 1.2: vista móvil específica para pantallas como iPhone 15 Plus (430 px CSS en vertical), navegación inferior abreviada, formularios y acciones con mayor tamaño táctil, gráficos y cuentas ajustados, movimientos y tablas de gestión en tarjetas. Informes en pantalla adaptados; impresión/PDF en tablas A4 sin cambios. En escritorio no se sustituye el diseño original.
+
+CORRECCIÓN 1.2.1: DIRECCIÓN DE DESCARGA NO AUTORIZADA
+---------------------------------------------------
+Microsoft usa diferentes dominios de almacenamiento para OneDrive personal. Se han añadido los dominios de archivos y almacenamiento documentados por Microsoft (incluido livefilestore.com y storage.msn.com) a la lista de destinos permitidos del navegador y a la validación del código, manteniendo HTTPS y el rechazo de destinos arbitrarios. No hay que cambiar permisos de Graph, la contraseña ni el registro Entra, ni activar ningún servicio de pago. Si sigue apareciendo el aviso, Saldo muestra el dominio del servidor, no el enlace completo, ni sus parámetros de acceso; comparte únicamente ese dominio para poder comprobarlo. No compartas la URL firmada ni tokens.
+
+Si no hay una bóveda local y ya existen versiones en OneDrive, Saldo muestra opciones para abrir la versión y, como alternativa, verificar y abrir el archivo .saldo original descargado desde Apps/Aplicaciones > Saldo de tu OneDrive. No crea una bóveda vacía accidentalmente mientras espera una versión. Si ya hay datos locales, se conserva la pantalla de resolución de conflictos. Guarda copias independientes en ambos dispositivos antes de elegir una versión.
+
+Referencia oficial: https://learn.microsoft.com/es-es/sharepoint/required-urls-and-ports
+Pruebas: dominios de Microsoft, bloqueo de dominios falsos, HTTP, credenciales, puertos distintos de HTTPS estándar, consulta alternativa, ausencia de parámetros secretos en los mensajes y coincidencia del archivo cifrado con una versión de OneDrive. La conexión real deberá comprobarse con tu cuenta.
 
 1. PUBLICAR E INSTALAR
 ----------------------
