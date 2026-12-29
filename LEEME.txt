@@ -1,0 +1,98 @@
+SALDO 1.1 + ONEDRIVE — FINANZAS PERSONALES
+================================
+Aplicación web progresiva (PWA): Windows e iPhone, con sincronización opcional de la bóveda cifrada en tu OneDrive personal. No usa un servidor propio de datos financieros.
+
+Si ya utilizabas Saldo 1.0, descarga una copia cifrada antes de actualizar. Conserva la misma URL HTTPS y sustituye los archivos estáticos por los de esta versión. Cierra y vuelve a abrir la aplicación; si sigue mostrando la interfaz anterior, recarga tras unos segundos hasta que aparezca Gestión > OneDrive. No borres los datos del navegador.
+
+1. PUBLICAR E INSTALAR
+----------------------
+No abras index.html mediante doble clic: el cifrado y el modo sin conexión necesitan HTTPS (o localhost).
+Para usarla en Windows e iPhone desde una misma dirección, publica exclusivamente estos archivos de aplicación en un alojamiento estático HTTPS de confianza (por ejemplo, Vercel). El código no contiene datos tuyos ni claves bancarias.
+
+Si utilizas Vercel como con Mi Turno:
+- Descomprime el ZIP en una carpeta nueva.
+- Sube el contenido de la carpeta a un repositorio propio (privado si prefieres que el código no sea público).
+- Importa ese repositorio como proyecto estático: Framework Preset = Other, sin comando de compilación. La raíz del proyecto debe contener index.html, styles.css, app.js, cloud.js, formats.js, sw.js y vercel.json.
+- Utiliza la URL HTTPS que obtengas. El acceso a los archivos estáticos puede ser público; eso no publica tus datos locales. No subas extractos, copias .saldo ni archivos Excel al repositorio.
+- Mantén la misma URL: cada dominio/origen tiene su propio almacenamiento. Cambiar de URL o de navegador no traslada los datos.
+
+Windows: abre la URL en Edge o Chrome. Puedes usar el sitio como web o instalarlo desde la opción de instalación de aplicaciones del navegador si está disponible.
+iPhone: abre la misma URL con Safari, Compartir > Añadir a pantalla de inicio. El icono instalado puede tener otro almacenamiento; con OneDrive, conecta y abre la bóveda remota antes de crear una nueva. Si el inicio de sesión no funciona en el icono instalado, utiliza Saldo desde Safari, donde también puedes operar con tu bóveda. No presupongas que Safari y el icono comparten sesión.
+
+También puedes probar en el ordenador sin subir nada: si tienes Python, abre una terminal en la carpeta y ejecuta:
+  python -m http.server 8000 --bind 127.0.0.1
+Abre http://localhost:8000. El acceso por HTTP a una dirección IP de la red desde iPhone no es equivalente a HTTPS y el cifrado puede no funcionar.
+
+2. CONECTAR ONEDRIVE PERSONAL (UNA SOLA CONFIGURACIÓN DE MICROSOFT)
+------------------------------------------------------------------
+Primero publica Saldo con una URL HTTPS fija. Esta versión incorpora autenticación Microsoft Graph, pero no incluye un registro de aplicación compartido, contraseñas ni secretos. Crea tu propio registro de aplicación para limitar el acceso a tu OneDrive. Se necesita una cuenta con permisos para registrar aplicaciones en Microsoft Entra; una suscripción Microsoft 365 personal no garantiza ese acceso. Si el portal no permite crear el registro o conceder el permiso, no concedas permisos más amplios como alternativa. Mientras tanto puedes utilizar Saldo localmente.
+
+A. Registra Saldo (desde el PC):
+1. Abre Saldo, pulsa Conectar OneDrive en la pantalla de bloqueo o Gestión > OneDrive dentro de la aplicación. Copia la URI de redirección SPA exacta que aparece.
+2. En https://entra.microsoft.com/ entra en Identidad > Aplicaciones > Registros de aplicaciones > Nuevo registro (los nombres pueden variar). Elige nombre Saldo y una opción de tipos de cuenta que incluya cuentas personales de Microsoft (solo personales si aparece, o cuentas de cualquier directorio y personales). Saldo usa el inicio de sesión para cuentas personales, no cuentas empresariales.
+3. En Autenticación, añade plataforma Aplicación de página única (SPA), con la URI exacta del paso 1, con su barra final si aparece. No la registres como Web ni actives la concesión implícita. No crees un secreto de cliente.
+4. En Permisos de API, agrega Microsoft Graph > Permisos delegados > Files.ReadWrite.AppFolder. El permiso offline_access, cuando aparezca, permite renovar la autorización y se solicita también al iniciar sesión. No es necesario User.Read; elimina ese permiso si quedó preconfigurado. No concedas Files.ReadWrite.All ni permisos a todos tus archivos. Si AppFolder no está disponible, detén la configuración.
+5. En Información general, copia Id. de aplicación (cliente), que es un identificador público, no una contraseña.
+
+B. Primer dispositivo:
+1. Abre Saldo en el PC. Si aún no tienes datos, crea una bóveda con una contraseña larga y única; si ya tienes datos, desbloquéala.
+2. Gestión > OneDrive: pega el Id. de aplicación y pulsa Conectar con Microsoft. Inicia sesión en la página oficial con tu cuenta personal de Microsoft; acepta únicamente la autorización de la carpeta de la aplicación. Al regresar, desbloquea tu bóveda.
+3. Espera al estado Sincronizado. La carpeta de la aplicación se crea dentro de Apps/Aplicaciones en OneDrive; contiene archivos .saldo cifrados. No muevas, renombres ni borres estas versiones. No descargues una copia en formato Excel para sustituirlas.
+
+C. Segundo dispositivo (iPhone u otro navegador):
+1. Abre la misma URL HTTPS. En la pantalla inicial, antes de crear una bóveda nueva, pulsa Conectar OneDrive.
+2. Usa el mismo Id. de aplicación y la misma cuenta personal de Microsoft. Si el inicio de sesión devuelve un error de sesión o de redirección, prueba desde Safari normal y revisa que coincida exactamente la URI del registro.
+3. Saldo descargará la versión cifrada si existe. Introduce la misma contraseña de la bóveda del PC. No elijas una nueva contraseña para esos datos.
+4. Verifica los saldos y prueba un movimiento manual ficticio seguido de sincronización en ambos dispositivos. Bórralo después y sincroniza.
+
+Uso habitual:
+- La sincronización se ejecuta al desbloquear, unos segundos después de guardar y cada 45 segundos con la aplicación abierta en primer plano. No se garantiza el trabajo en segundo plano si el navegador o iOS suspenden la aplicación.
+- Puedes pulsar Sincronizar en la barra superior o en Gestión > OneDrive. Antes de cambiar de dispositivo, espera a Sincronizado o Actualizado desde OneDrive. Sin Internet se conservan los cambios locales cifrados; vuelve a abrir Saldo con conexión para sincronizar. Microsoft limita la duración de las autorizaciones SPA (los tokens de renovación caducan normalmente a las 24 horas), por lo que puede ser necesario volver a iniciar sesión.
+- Si editas en ambos dispositivos sin sincronizar, Saldo detecta divergencias. Descarga una copia local y las versiones remotas antes de elegir una. No fusiona automáticamente operaciones. Al resolver, mantiene las versiones históricas y, si había cambios locales pendientes, los conserva en un archivo aparte; la versión elegida será la actual. Los ficheros de versiones se acumulan en OneDrive. No los purgues manualmente.
+- La conexión usa autorización de código con PKCE, sin secreto de cliente. Los tokens quedan cifrados localmente. Solo se suben versiones cifradas, nombres técnicos de archivos que enlazan revisiones y metadatos de almacenamiento. Tu proveedor de alojamiento sirve el código y puede ver metadatos técnicos de acceso, pero no recibe la clave de la bóveda ni los movimientos. El permiso solo cubre la carpeta de Saldo.
+- La conexión es opcional: puedes desconectar un dispositivo sin borrar las copias remotas o los datos locales. Conserva además una copia cifrada independiente: la sincronización no sustituye a una copia de seguridad.
+
+Fuentes oficiales de configuración:
+https://learn.microsoft.com/en-us/graph/onedrive-sharepoint-appfolder
+https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow
+https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app
+
+3. PRIMER USO
+--------------
+Crea una contraseña larga y única (mínimo 12 caracteres). No hay recuperación de contraseña. Elige enero de 2027: ya se ha configurado la fecha de inicio 01/01/2027. No se incluyen movimientos ni saldos de ejemplo en el ZIP.
+Gestión > Cuentas: las 6 cuentas están preconfiguradas (Bankinter, Santander, Trade Republic efectivo y cartera, ahorro y efectivo). Introduce el saldo de cierre de 31/12/2026 en Saldo inicial. Deja vacío si no lo conoces. No lo registres como ingreso. Puedes añadir, renombrar o cerrar cuentas conservando la historia.
+Gestión > Saldos reales: registra el valor de mercado de la cartera al cierre de cada mes; para las cuentas líquidas puedes registrar saldos de conciliación. Las valoraciones no se incluyen como ingresos.
+
+4. IMPORTACIÓN Y CLASIFICACIÓN
+------------------------------
+Importar > elige una cuenta > selecciona uno o varios archivos > revisa la vista previa y confirma.
+Bankinter: .xlsx/.xlsm con Fecha contable, Descripción, Importe, Saldo; si existe, Fecha valor y Divisa.
+Santander: .xlsx/.xlsm con FECHA OPERACIÓN, CONCEPTO, IMPORTE EUR, SALDO; si existe, FECHA VALOR.
+Trade Republic: CSV con date, name/description, amount, fee, tax, currency, type, transaction_id y campos disponibles. Revisa el selector de incluir comisión e impuesto con su signo y compara el total con tu extracto real. Identifica inversiones, intereses y dividendos por el tipo si está disponible.
+Otros: Excel moderno o CSV con cabeceras reconocibles de fecha, concepto e importe. No se admiten .xls antiguos ni PDF; guarda .xls como .xlsx desde Excel. No se leen macros dentro de .xlsm ni se ejecutan fórmulas; se usan sus valores guardados.
+Los registros previos a la fecha de inicio y los de divisa distinta de EUR quedan excluidos. Se indica si una fila no se pudo interpretar. Comprueba los importes y fechas en la vista previa.
+Deduplicación por cuenta e ID bancario (TR) o huella de fecha, fecha valor, importe, saldo y concepto, conservando multiplicidad dentro del extracto. Al no existir ID bancario, dos operaciones verdaderamente idénticas en extractos distintos pueden confundirse; reconcilia con el banco. Nunca importes una misma operación manual y bancaria; corrígela si ocurre.
+Gestión > Reglas: las primeras reglas activas tienen prioridad y se reevalúan los movimientos importados, no las correcciones manuales. Usa signo + o - para Bizum, sin clasificarlo a ciegas; un traspaso entre cuentas propias no es gasto ni ingreso. La aplicación señala coincidencias de importes opuestos entre cuentas como posibles traspasos, sin cambiarlos automáticamente.
+Marca cualquier nómina como Ingreso > Ingresos > Salario para alimentar la gráfica. Registra compras/ventas como Inversión y movimientos entre tus cuentas como Traspaso (los dos lados, solo añade a mano el que no vaya a importarse).
+
+5. INFORMES Y EXCEL
+--------------------
+Inicio: selecciona el mes; patrimonio líquido y cartera separados, gastos por categoría (todas las categorías con gasto), evolución anual de patrimonio y salario, presupuestos y avisos.
+Presupuestos: crea límites por mes/categoría; puedes copiar los del mes anterior sin sobreescribir los ya existentes.
+Informes: selecciona fechas y cuenta (o todas). Imprimir / PDF abre el cuadro de impresión del sistema; en Windows elige Microsoft Print to PDF o Guardar como PDF. En iPhone, utiliza la vista de impresión y la opción de compartir/guardar como PDF que ofrezca iOS. Los encabezados de la tabla tienen impresión multipágina. El extracto es personal, no un documento bancario oficial. Los saldos estimados se calculan con referencias conocidas; — significa sin dato. Los saldos agregados pueden ser parciales.
+En Movimientos puedes exportar la lista filtrada a .xlsx; en Gestión > Privacidad y copias puedes exportar el Excel completo con hojas separadas. Los datos se exportan como valores y texto, no fórmulas ni macros. El .xlsx NO está cifrado.
+
+6. SEGURIDAD Y COPIAS
+----------------------
+- Los datos se cifran en este navegador mediante Web Crypto (AES-GCM 256 bits, PBKDF2-SHA-256 con 600.000 iteraciones, salt aleatorio e IV nuevo en cada escritura). IndexedDB guarda el sobre cifrado; nunca la contraseña. La aplicación bloquea la sesión tras unos 10 minutos sin interacción cuando puede guardar.
+- No hay cuenta ni contraseña bancaria, analítica, API bancaria ni una base de datos remota propia. Si activas OneDrive, el navegador sube una versión cifrada a tu carpeta de aplicación de Microsoft. El servicio web solo sirve archivos estáticos; puede registrar IP y metadatos de acceso como otros alojamientos. El navegador procesa los datos desbloqueados en memoria.
+- Usa una dirección HTTPS controlada por ti y un dispositivo/navegador actualizado. No instales extensiones desconocidas. El cifrado no protege frente a un dispositivo infectado, código modificado maliciosamente, acceso a una sesión desbloqueada o Excel/PDF exportados. No es una aplicación auditada profesionalmente.
+- Gestión > Privacidad y copias > Descargar copia cifrada. Conserva el .saldo en almacenamiento de confianza. Si borras datos del navegador, cambias de dispositivo o iOS elimina el almacenamiento, necesitarás la versión de OneDrive o esa copia y su contraseña.
+- Como alternativa a OneDrive, para pasar al iPhone o al PC, transfiere el archivo .saldo (AirDrop, Archivos/iCloud, USB u otro canal de confianza) y pulsa Abrir una copia cifrada en la pantalla de bloqueo, o Restaurar copia cifrada en Gestión. Reemplaza la bóveda local: no fusiona dos historiales. Exporta una copia antes de restaurar y evita editar los dos dispositivos por separado para no perder cambios. El mismo archivo y contraseña abren la última versión que trasladaste.
+- Una vez cargada e instalada, la PWA puede funcionar sin conexión si el navegador conserva los recursos del service worker. Verifica antes de depender de ello.
+
+7. PRUEBAS Y LIMITACIONES DE ESTA ENTREGA
+----------------------------------------
+Pruebas con datos ficticios: lectura de Excel comprimido y CSV español/TR, clasificación, saldos, salario, exportación XLSX abierta con lector Excel-compatible, cifrado, contraseña incorrecta y manipulación de la copia. No se han usado extractos reales ni datos de tu cuenta. El navegador gráfico de pruebas no estaba operativo, así que queda pendiente comprobar el diseño, la instalación PWA, la importación real en Safari/Windows y la impresión desde tus dispositivos. Comprueba primero con archivos de prueba, contrasta cada saldo con el extracto y crea una copia cifrada. Se recomienda revisar las cabeceras de futuros extractos si los bancos cambian el formato.
+
+En 1.1 se han probado también, con bóvedas ficticias y sin llamar a OneDrive real: primera publicación, detección de versiones, cambios concurrentes, actualizaciones, resolución explícita y preservación de ramas, detección de retroceso y manipulación, y rechazo de dominios de descarga no autorizados. Queda pendiente comprobar la autorización real de Microsoft, el permiso de carpeta, las peticiones Graph y la sincronización en Safari/Windows con tu registro y cuenta. No es una auditoría de seguridad.
