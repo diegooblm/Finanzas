@@ -1,8 +1,22 @@
-SALDO 1.1 + ONEDRIVE — FINANZAS PERSONALES
+SALDO 1.2 + ONEDRIVE — FINANZAS PERSONALES
 ================================
 Aplicación web progresiva (PWA): Windows e iPhone, con sincronización opcional de la bóveda cifrada en tu OneDrive personal. No usa un servidor propio de datos financieros.
 
 Si ya utilizabas Saldo 1.0, descarga una copia cifrada antes de actualizar. Conserva la misma URL HTTPS y sustituye los archivos estáticos por los de esta versión. Cierra y vuelve a abrir la aplicación; si sigue mostrando la interfaz anterior, recarga tras unos segundos hasta que aparezca Gestión > OneDrive. No borres los datos del navegador.
+
+ACTUALIZACIÓN DESDE SALDO 1.1
+----------------------------
+Esta actualización conserva la estructura cifrada de la bóveda y la configuración de OneDrive; no requiere un registro nuevo en Microsoft Entra, nuevas autorizaciones ni ningún servicio de pago. No borres datos del navegador ni archivos de OneDrive.
+
+1. Antes de actualizar, en los dos dispositivos usa Gestión > Privacidad y copias > Descargar copia cifrada, y guarda cada archivo con un nombre que identifique el dispositivo.
+2. En el repositorio de GitHub que ya usa Vercel, sustituye los archivos por los del ZIP descomprimido en la raíz (NO subas el ZIP, ni extractos ni copias cifradas). No abras un segundo proyecto: conserva la dirección de producción original.
+3. Espera al despliegue. Cierra y vuelve a abrir Saldo o recarga dos veces. Debe aparecer v1.2.0 en el pie de la pantalla de bloqueo y en Gestión > OneDrive. La caché sin conexión se actualiza sin modificar IndexedDB.
+4. Si el ordenador tiene el historial correcto, comprueba ahí el estado de OneDrive. Si aparece conflicto, elige Conservar mi versión (después de verificar la copia local). Espera a que termine. En el iPhone, abre Gestión > OneDrive y elige Usar versión en la revisión remota más reciente y verificada. Si las bóvedas se crearon separadamente, introduce la contraseña de la bóveda del ordenador cuando se solicite.
+5. Comprueba las cifras y los movimientos. Haz un movimiento ficticio en un dispositivo, espera a Sincronizado, y prueba que aparece en el otro. Elimina el movimiento de prueba y sincroniza.
+
+Si Microsoft omite la URL de descarga, Saldo consulta varias rutas de metadatos de Microsoft Graph, sin ampliar permisos, hasta encontrar una URL válida. Si sigue sin devolverla, la revisión se conserva. Abre el apartado «¿No se puede descargar una versión?» en el conflicto: consulta el nombre exacto de la revisión, descarga ese archivo .saldo original desde tu OneDrive (Apps/Aplicaciones > Saldo) y selecciónalo en la aplicación. Saldo verifica su huella cifrada y solicita la contraseña de la bóveda elegida si es diferente. No borres ni renombres los archivos de OneDrive. Esta alternativa manual permite resolver el conflicto; si Graph no proporciona una URL válida en futuras actualizaciones, puede volver a ser necesario usarla.
+
+Interfaz 1.2: vista móvil específica para pantallas como iPhone 15 Plus (430 px CSS en vertical), navegación inferior abreviada, formularios y acciones con mayor tamaño táctil, gráficos y cuentas ajustados, movimientos y tablas de gestión en tarjetas. Informes en pantalla adaptados; impresión/PDF en tablas A4 sin cambios. En escritorio no se sustituye el diseño original.
 
 1. PUBLICAR E INSTALAR
 ----------------------
@@ -96,3 +110,5 @@ En Movimientos puedes exportar la lista filtrada a .xlsx; en Gestión > Privacid
 Pruebas con datos ficticios: lectura de Excel comprimido y CSV español/TR, clasificación, saldos, salario, exportación XLSX abierta con lector Excel-compatible, cifrado, contraseña incorrecta y manipulación de la copia. No se han usado extractos reales ni datos de tu cuenta. El navegador gráfico de pruebas no estaba operativo, así que queda pendiente comprobar el diseño, la instalación PWA, la importación real en Safari/Windows y la impresión desde tus dispositivos. Comprueba primero con archivos de prueba, contrasta cada saldo con el extracto y crea una copia cifrada. Se recomienda revisar las cabeceras de futuros extractos si los bancos cambian el formato.
 
 En 1.1 se han probado también, con bóvedas ficticias y sin llamar a OneDrive real: primera publicación, detección de versiones, cambios concurrentes, actualizaciones, resolución explícita y preservación de ramas, detección de retroceso y manipulación, y rechazo de dominios de descarga no autorizados. Queda pendiente comprobar la autorización real de Microsoft, el permiso de carpeta, las peticiones Graph y la sincronización en Safari/Windows con tu registro y cuenta. No es una auditoría de seguridad.
+
+En 1.2 se han probado con datos ficticios las respuestas Graph sin URL, consulta de metadatos alternativa, consulta por nombre y lista de archivos, rechazo de direcciones ajenas a Microsoft, integridad de la revisión, cifrado con dos contraseñas y detección de conflicto. La sincronización con tu cuenta real y el renderizado en Safari de iPhone 15 Plus deben comprobarse en tus dispositivos tras el despliegue.
