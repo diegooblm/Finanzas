@@ -1,31 +1,38 @@
-SALDO 1.2.1 + ONEDRIVE — FINANZAS PERSONALES
-================================
+SALDO 1.3.0 + ONEDRIVE — FINANZAS PERSONALES
+===========================================
 Aplicación web progresiva (PWA): Windows e iPhone, con sincronización opcional de la bóveda cifrada en tu OneDrive personal. No usa un servidor propio de datos financieros.
 
-Si ya utilizabas Saldo 1.0, descarga una copia cifrada antes de actualizar. Conserva la misma URL HTTPS y sustituye los archivos estáticos por los de esta versión. Cierra y vuelve a abrir la aplicación; si sigue mostrando la interfaz anterior, recarga tras unos segundos hasta que aparezca Gestión > OneDrive. No borres los datos del navegador.
-
 ACTUALIZACIÓN DESDE SALDO 1.1 O 1.2
-----------------------------
-Esta actualización conserva la estructura cifrada de la bóveda y la configuración de OneDrive; no requiere un registro nuevo en Microsoft Entra, nuevas autorizaciones ni ningún servicio de pago. No borres datos del navegador ni archivos de OneDrive.
+---------------------------------
+Se conservan los datos locales, el formato de las bóvedas, la carpeta de OneDrive y la configuración de Microsoft Entra. No necesitas permisos nuevos, otra cuenta ni servicios de pago.
 
-1. Antes de actualizar, en los dos dispositivos usa Gestión > Privacidad y copias > Descargar copia cifrada, y guarda cada archivo con un nombre que identifique el dispositivo.
-2. En el repositorio de GitHub que ya usa Vercel, sustituye los archivos por los del ZIP descomprimido en la raíz (NO subas el ZIP, ni extractos ni copias cifradas). No abras un segundo proyecto: conserva la dirección de producción original.
-3. Espera al despliegue. Cierra y vuelve a abrir Saldo o recarga dos veces. Debe aparecer v1.2.1 en el pie de la pantalla de bloqueo y en Gestión > OneDrive. La caché sin conexión se actualiza sin modificar IndexedDB.
-4. Si el ordenador tiene el historial correcto, comprueba ahí el estado de OneDrive. Si aparece conflicto, elige Conservar mi versión (después de verificar la copia local). Espera a que termine. En el iPhone, abre Gestión > OneDrive y elige Usar versión en la revisión remota más reciente y verificada. Si las bóvedas se crearon separadamente, introduce la contraseña de la bóveda del ordenador cuando se solicite.
-5. Comprueba las cifras y los movimientos. Haz un movimiento ficticio en un dispositivo, espera a Sincronizado, y prueba que aparece en el otro. Elimina el movimiento de prueba y sincroniza.
+1. Antes de actualizar, en los dos dispositivos que tengan una bóveda desbloqueable, usa Gestión > Privacidad y copias > Descargar copia cifrada. Guarda cada copia con un nombre que identifique el dispositivo.
+2. En el repositorio de GitHub que ya usa Vercel, sustituye los archivos por los del ZIP descomprimido en la raíz (NO subas el ZIP, ni extractos ni copias cifradas). Conserva la dirección de producción original.
+3. Espera al despliegue. Cierra y vuelve a abrir Saldo en los dos dispositivos o recarga dos veces. Debe aparecer v1.3.0 al pie de la pantalla de bloqueo y en Gestión > OneDrive. No borres datos de Safari, del navegador, de la app ni de OneDrive. Actualiza ambos dispositivos antes de sincronizar.
+4. Abre primero el ordenador, desbloquea y pulsa Sincronizar en Gestión > OneDrive. Si tienes una autorización caducada, reconecta con la misma cuenta. Verifica que tus cifras y movimientos sean los correctos antes de continuar.
+5. En el iPhone, abre Saldo. Si ya hay una bóveda, desbloquéala. Si no, pulsa Conectar OneDrive e inicia sesión con la misma cuenta de Microsoft y el mismo Id. de aplicación. Saldo busca automáticamente la revisión más reciente. Solo introduce la contraseña de esa bóveda; no es necesario elegir una revisión o dispositivo.
+6. Comprueba los saldos y prueba un movimiento ficticio en un dispositivo. Espera al estado Sincronizado, comprueba el movimiento en el otro y luego bórralo y sincroniza.
 
-Si Microsoft omite la URL de descarga, Saldo consulta varias rutas de metadatos de Microsoft Graph, sin ampliar permisos, hasta encontrar una URL válida. Si sigue sin devolverla, la revisión se conserva. Abre el apartado «¿No se puede descargar una versión?» en el conflicto: consulta el nombre exacto de la revisión, descarga ese archivo .saldo original desde tu OneDrive (Apps/Aplicaciones > Saldo) y selecciónalo en la aplicación. Saldo verifica su huella cifrada y solicita la contraseña de la bóveda elegida si es diferente. No borres ni renombres los archivos de OneDrive. Esta alternativa manual permite resolver el conflicto; si Graph no proporciona una URL válida en futuras actualizaciones, puede volver a ser necesario usarla.
+NUEVO: INICIO Y SINCRONIZACIÓN AUTOMÁTICA
+----------------------------------------
+- Si todavía no hay una bóveda en el dispositivo, la primera opción es Conectar OneDrive. Empezar sin OneDrive es una opción secundaria. Si ya había una bóveda, se desbloquea como siempre.
+- Se sincroniza automáticamente al desbloquear, unos segundos después de guardar y cada 45 segundos con la app abierta y conexión. Antes de cambiar de dispositivo, espera al estado Sincronizado.
+- Si existen cambios divergentes, la revisión más reciente gana automáticamente. En bóvedas con la misma clave se compara la fecha de la última edición cifrada; cuando no se puede descifrar una revisión todavía (por ejemplo, primer acceso o clave distinta), se utiliza la fecha que devuelve OneDrive. Se conserva cada revisión anterior y se conserva también cualquier edición local que no gane. Una bóveda nueva sin cambios no reemplaza los datos de OneDrive.
+- Esto es elección de una bóveda completa, no una fusión de movimientos. Si editas sin conexión en los dos dispositivos, una de las ediciones puede quedar solo en el historial; evita hacerlo cuando puedas. Las fechas dependen de que los relojes de los dispositivos sean correctos.
+- No se borran ni renombran los archivos históricos de OneDrive. Si faltan revisiones que ya estaban sincronizadas, se detiene la sincronización para evitar pérdida de datos.
+- Si la última versión fue creada con otra contraseña, tendrás que introducir la contraseña de esa bóveda una vez. No es la contraseña de Microsoft. Si la cancelas, los datos quedan protegidos y podrás reintentar.
 
-Interfaz 1.2: vista móvil específica para pantallas como iPhone 15 Plus (430 px CSS en vertical), navegación inferior abreviada, formularios y acciones con mayor tamaño táctil, gráficos y cuentas ajustados, movimientos y tablas de gestión en tarjetas. Informes en pantalla adaptados; impresión/PDF en tablas A4 sin cambios. En escritorio no se sustituye el diseño original.
+DESCARGA AUTOMÁTICA Y RECUPERACIÓN EN IPHONE
+-------------------------------------------
+Saldo solicita a Microsoft Graph la dirección temporal de descarga del archivo cifrado, con rutas alternativas de metadatos y un segundo intento mediante XMLHttpRequest si el primero falla. No envía el token a la dirección de descarga ni relaja la validación de dominios HTTPS. Documentación: https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/working-with-cors?view=odsp-graph-online
 
-CORRECCIÓN 1.2.1: DIRECCIÓN DE DESCARGA NO AUTORIZADA
----------------------------------------------------
-Microsoft usa diferentes dominios de almacenamiento para OneDrive personal. Se han añadido los dominios de archivos y almacenamiento documentados por Microsoft (incluido livefilestore.com y storage.msn.com) a la lista de destinos permitidos del navegador y a la validación del código, manteniendo HTTPS y el rechazo de destinos arbitrarios. No hay que cambiar permisos de Graph, la contraseña ni el registro Entra, ni activar ningún servicio de pago. Si sigue apareciendo el aviso, Saldo muestra el dominio del servidor, no el enlace completo, ni sus parámetros de acceso; comparte únicamente ese dominio para poder comprobarlo. No compartas la URL firmada ni tokens.
+Si la descarga sigue fallando, verás el motivo y un botón Reintentar, sin una lista de versiones. Solo en ese caso se muestra la alternativa de abrir el archivo cifrado:
+- Abre Aplicaciones/Saldo en OneDrive y guarda una copia del archivo cuyo nombre indica Saldo en Archivos > En mi iPhone o Descargas.
+- El selector permite cualquier extensión. Si el proveedor de archivos de iOS sigue bloqueando .saldo, cambia a .json solamente el nombre de la copia que guardaste en tu teléfono; no modifiques el nombre original en OneDrive.
+- Saldo verifica que el archivo corresponda a la versión exacta antes de abrirlo. Las nuevas copias cifradas independientes se descargan con extensión .json, con el mismo formato de cifrado anterior. Sigue aceptando las antiguas .saldo. La opción Abrir una copia cifrada sirve para estas copias independientes.
+- Si el mensaje indica un dominio no autorizado, comparte únicamente ese dominio; nunca la dirección de descarga completa, sus parámetros ni tus tokens.
 
-Si no hay una bóveda local y ya existen versiones en OneDrive, Saldo muestra opciones para abrir la versión y, como alternativa, verificar y abrir el archivo .saldo original descargado desde Apps/Aplicaciones > Saldo de tu OneDrive. No crea una bóveda vacía accidentalmente mientras espera una versión. Si ya hay datos locales, se conserva la pantalla de resolución de conflictos. Guarda copias independientes en ambos dispositivos antes de elegir una versión.
-
-Referencia oficial: https://learn.microsoft.com/es-es/sharepoint/required-urls-and-ports
-Pruebas: dominios de Microsoft, bloqueo de dominios falsos, HTTP, credenciales, puertos distintos de HTTPS estándar, consulta alternativa, ausencia de parámetros secretos en los mensajes y coincidencia del archivo cifrado con una versión de OneDrive. La conexión real deberá comprobarse con tu cuenta.
+La interfaz móvil de 1.2 se conserva y se simplifica la pantalla de inicio. No se ha conectado una cuenta Microsoft real ni se ha probado el dispositivo físico durante el desarrollo. No se puede garantizar que la descarga de Microsoft funcione en todas las cuentas y navegadores. Se conserva una alternativa manual y las revisiones anteriores.
 
 1. PUBLICAR E INSTALAR
 ----------------------
@@ -71,7 +78,7 @@ C. Segundo dispositivo (iPhone u otro navegador):
 Uso habitual:
 - La sincronización se ejecuta al desbloquear, unos segundos después de guardar y cada 45 segundos con la aplicación abierta en primer plano. No se garantiza el trabajo en segundo plano si el navegador o iOS suspenden la aplicación.
 - Puedes pulsar Sincronizar en la barra superior o en Gestión > OneDrive. Antes de cambiar de dispositivo, espera a Sincronizado o Actualizado desde OneDrive. Sin Internet se conservan los cambios locales cifrados; vuelve a abrir Saldo con conexión para sincronizar. Microsoft limita la duración de las autorizaciones SPA (los tokens de renovación caducan normalmente a las 24 horas), por lo que puede ser necesario volver a iniciar sesión.
-- Si editas en ambos dispositivos sin sincronizar, Saldo detecta divergencias. Descarga una copia local y las versiones remotas antes de elegir una. No fusiona automáticamente operaciones. Al resolver, mantiene las versiones históricas y, si había cambios locales pendientes, los conserva en un archivo aparte; la versión elegida será la actual. Los ficheros de versiones se acumulan en OneDrive. No los purgues manualmente.
+- Si editas en ambos dispositivos sin sincronizar, Saldo elige la revisión más reciente de forma automática. Conserva las versiones históricas y las ediciones locales pendientes en archivos separados. No combina automáticamente movimientos. Los ficheros de versiones se acumulan en OneDrive. No los purgues manualmente.
 - La conexión usa autorización de código con PKCE, sin secreto de cliente. Los tokens quedan cifrados localmente. Solo se suben versiones cifradas, nombres técnicos de archivos que enlazan revisiones y metadatos de almacenamiento. Tu proveedor de alojamiento sirve el código y puede ver metadatos técnicos de acceso, pero no recibe la clave de la bóveda ni los movimientos. El permiso solo cubre la carpeta de Saldo.
 - La conexión es opcional: puedes desconectar un dispositivo sin borrar las copias remotas o los datos locales. Conserva además una copia cifrada independiente: la sincronización no sustituye a una copia de seguridad.
 
@@ -120,4 +127,6 @@ Pruebas con datos ficticios: lectura de Excel comprimido y CSV español/TR, clas
 
 En 1.1 se han probado también, con bóvedas ficticias y sin llamar a OneDrive real: primera publicación, detección de versiones, cambios concurrentes, actualizaciones, resolución explícita y preservación de ramas, detección de retroceso y manipulación, y rechazo de dominios de descarga no autorizados. Queda pendiente comprobar la autorización real de Microsoft, el permiso de carpeta, las peticiones Graph y la sincronización en Safari/Windows con tu registro y cuenta. No es una auditoría de seguridad.
 
-En 1.2 se han probado con datos ficticios las respuestas Graph sin URL, consulta de metadatos alternativa, consulta por nombre y lista de archivos, rechazo de direcciones ajenas a Microsoft, integridad de la revisión, cifrado con dos contraseñas y detección de conflicto. La sincronización con tu cuenta real y el renderizado en Safari de iPhone 15 Plus deben comprobarse en tus dispositivos tras el despliegue.
+En 1.2 se han probado con datos ficticios las respuestas Graph sin URL, consulta de metadatos alternativa, consulta por nombre y lista de archivos, rechazo de direcciones ajenas a Microsoft, integridad de la revisión, cifrado con dos contraseñas y detección de conflicto.
+
+En 1.3 se han simulado con cifrado real y almacenamiento Graph ficticio: publicación inicial; actualizaciones desde PC y teléfono; selección de última edición cifrada; conservación de una rama local; nueva bóveda sin cambios y bóvedas con dos claves; selección del archivo por su huella cifrada, rechazo de datos alterados, imposibilidad de descargar y revisiones ausentes. Se han verificado las comprobaciones sintácticas y la eliminación del filtro de extensiones. Debe comprobarse con tu propia cuenta y Safari en un iPhone físico. No es una auditoría de seguridad.

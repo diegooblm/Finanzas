@@ -166,3 +166,10 @@
 }
 
 #cloud-lock-versions .cloud-file-details{overflow-wrap:anywhere;text-align:left}#cloud-lock-versions .cloud-fallback{text-align:left}#cloud-lock-versions .cloud-fallback p{margin:8px 0}#cloud-lock-status{overflow-wrap:anywhere}#cloud-lock-versions input[type=file]{font-size:14px!important}
+
+/* Saldo 1.3: a concise, touch-friendly cloud-first arrival. */
+.lock-card #cloud-lock-connect{margin-top:12px}
+#cloud-lock-versions:not(:empty){margin-top:10px}
+#cloud-lock-versions>p{margin:8px 0}
+#cloud-lock-versions>button{margin:8px 0}
+#cloud-lock-versions .cloud-fallback input[type=file],.cloud-fallback input[type=file]{width:100%;max-width:100%;margin:12px 0}
