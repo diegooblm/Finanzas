@@ -173,3 +173,77 @@
 #cloud-lock-versions>p{margin:8px 0}
 #cloud-lock-versions>button{margin:8px 0}
 #cloud-lock-versions .cloud-fallback input[type=file],.cloud-fallback input[type=file]{width:100%;max-width:100%;margin:12px 0}
+
+/* Import review: make the date policy visible without treating valid rows as errors. */
+.import-period{font-size:.84rem;color:var(--muted);margin:8px 0 14px;overflow-wrap:anywhere}
+.import-fees,.check-row{display:flex;align-items:flex-start;gap:10px;line-height:1.45}
+.import-fees input[type=checkbox],.check-row input[type=checkbox]{width:18px;height:18px;min-width:18px;flex:0 0 18px;min-height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.import-formats summary{cursor:pointer;font-size:1.06rem;font-weight:720;list-style-position:outside;margin:0 0 12px 16px}
+.import-notice{margin:12px 0;padding:14px;border:1px solid #d6e5de;border-radius:12px;background:#f2f7f4;line-height:1.45;overflow-wrap:anywhere}
+.import-notice p{margin:7px 0 0;font-size:.86rem;color:#48616b}
+.import-notice .check-row{padding:10px;border:1px solid #b9d4c7;border-radius:9px;background:#fff;margin-top:12px;margin-bottom:0}
+.check-row span{min-width:0;flex:1}
+.check-row small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.import-dates{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;color:var(--muted);padding:10px 0;overflow-wrap:anywhere}
+.pill.pill-positive{background:#e2f0e9;color:#216b56}
+.pill.pill-warning{background:#fff1df;color:#925a20}
+.preview-summary .pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* Mobile-specific intrinsic sizing, especially native WebKit date fields. */
+@media screen and (max-width:700px){
+  html,body,#app,main,#content{max-width:100%;min-width:0}
+  main{inline-size:100%;min-inline-size:0}
+  #content>*,.card>*,.section-title>*,.form-grid>*,.filter-grid>*,.toolbar>*{min-inline-size:0;max-inline-size:100%}
+  h1,h2,h3,p,label,small,.pill,.account-row,.budget-title,.danger-note,.note,.import-notice{overflow-wrap:anywhere}
+  input,select,textarea{box-sizing:border-box;min-inline-size:0;max-inline-size:100%;inline-size:100%}
+  input[type=date],input[type=month],input[type=time]{-webkit-appearance:none;appearance:none;display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;padding:11px 9px;min-height:46px;line-height:1.4;background-color:#fff;overflow:hidden}
+  input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{min-inline-size:0;max-inline-size:100%;text-align:left;margin:0;line-height:1.4}
+  input[type=date]::-webkit-datetime-edit,input[type=month]::-webkit-datetime-edit{padding:0;min-width:0;max-width:100%}
+  .form-grid,#manual-form .form-grid{grid-template-columns:minmax(0,1fr);row-gap:7px}
+  .form-grid>.span2,#manual-form .form-grid>.span2,#manual-form .form-grid>div:nth-child(2){grid-column:auto}
+  .toolbar-actions{align-items:stretch}
+  .button-row>*{min-width:0;max-width:100%}
+  button{overflow-wrap:anywhere}
+  .section-title>button{flex:0 1 auto;min-width:0;white-space:normal}
+  .account-row .pill{flex:0 0 auto;max-width:42%;white-space:normal}
+  .account-name{flex:1 1 0}
+  .account-row .row-actions{min-width:0;max-width:100%}
+  .legend-row{grid-template-columns:12px minmax(0,1fr) minmax(0,max-content)}
+  .legend-row strong{max-width:100%;overflow-wrap:anywhere}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .sub>div,.mini>.card,.legend-row>*{min-width:0}
+  .cloud-banner{align-items:flex-start;min-width:0}
+  .cloud-banner .text-btn{flex:0 0 auto}
+  .import-drop input[type=file],.cloud-fallback input[type=file]{width:100%;max-width:100%;min-width:0;overflow:hidden}
+  .import-drop input[type=file]::file-selector-button{max-width:100%;white-space:normal}
+  .import-formats summary{margin-bottom:10px}
+  .import-dates{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+  .preview-summary{gap:7px;margin:10px 0}
+  .preview-summary .pill{padding:7px 9px}
+  .import-notice{padding:12px}
+  .import-notice .check-row{font-size:.84rem}
+  .table-wrap{max-width:100%;min-width:0;overscroll-behavior-x:contain}
+  .tx-table td[colspan],.management-table td[colspan],.report-table td[colspan]{grid-column:1/-1;grid-row:auto;width:100%;text-align:center}
+  dialog{max-inline-size:calc(100% - 20px);overflow-y:auto;overflow-x:hidden}
+  #modal-body,#modal-body form{min-width:0;max-width:100%}
+  .report-meta,.report-summary{min-width:0}
+  .report-summary>div{overflow-wrap:anywhere}
+}
+@media screen and (max-width:480px){
+  .filter-grid{grid-template-columns:minmax(0,1fr)}
+  .filter-grid .button-row{grid-column:auto}
+  .report-meta{grid-template-columns:minmax(0,1fr)}
+  .report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-summary>div:last-child:nth-child(odd){grid-column:1/-1}
+  .toolbar-actions,.button-row{gap:8px}
+  .toolbar-actions button,.button-row>button{font-size:.84rem}
+  .topbar>div:first-child{flex-basis:100%}
+  .top-actions{width:100%;justify-content:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .top-actions button{width:100%;min-width:0}
+}
+@media screen and (max-width:370px){
+  .mini{grid-template-columns:minmax(0,1fr)}
+  .mini>div:last-child{grid-column:auto}
+  .hero .sub{grid-template-columns:minmax(0,1fr)}
+  .toolbar-actions,.report-summary{grid-template-columns:minmax(0,1fr)}
+}

@@ -1,4 +1,4 @@
-SALDO 1.3.1 + ONEDRIVE — FINANZAS PERSONALES
+SALDO 1.4.0 + ONEDRIVE — FINANZAS PERSONALES
 ===========================================
 Aplicación web progresiva (PWA): Windows e iPhone, con sincronización opcional de la bóveda cifrada en tu OneDrive personal. No usa un servidor propio de datos financieros.
 
@@ -10,10 +10,28 @@ Se conservan los datos locales, el formato de las bóvedas, la carpeta de OneDri
 
 1. Antes de actualizar, en los dos dispositivos que tengan una bóveda desbloqueable, usa Gestión > Privacidad y copias > Descargar copia cifrada. Guarda cada copia con un nombre que identifique el dispositivo.
 2. En el repositorio de GitHub que ya usa Vercel, sustituye los archivos por los del ZIP descomprimido en la raíz (NO subas el ZIP, ni extractos ni copias cifradas). Conserva la dirección de producción original.
-3. Espera al despliegue. Cierra y vuelve a abrir Saldo en los dos dispositivos o recarga dos veces. Debe aparecer v1.3.1 al pie de la pantalla de bloqueo y en Gestión > OneDrive. No borres datos de Safari, del navegador, de la app ni de OneDrive. Actualiza ambos dispositivos antes de sincronizar.
+3. Espera al despliegue. Cierra y vuelve a abrir Saldo en los dos dispositivos o recarga dos veces. Debe aparecer v1.4.0 al pie de la pantalla de bloqueo y en Gestión > OneDrive. No borres datos de Safari, del navegador, de la app ni de OneDrive. Actualiza ambos dispositivos antes de sincronizar.
 4. Abre primero el ordenador, desbloquea y pulsa Sincronizar en Gestión > OneDrive. Si tienes una autorización caducada, reconecta con la misma cuenta. Verifica que tus cifras y movimientos sean los correctos antes de continuar.
 5. En el iPhone, abre Saldo. Si ya hay una bóveda, desbloquéala. Si no, pulsa Conectar OneDrive e inicia sesión con la misma cuenta de Microsoft y el mismo Id. de aplicación. Saldo busca automáticamente la revisión más reciente. Solo introduce la contraseña de esa bóveda; no es necesario elegir una revisión o dispositivo.
 6. Comprueba los saldos y prueba un movimiento ficticio en un dispositivo. Espera al estado Sincronizado, comprueba el movimiento en el otro y luego bórralo y sincroniza.
+
+NOVEDADES 1.4.0 — IMPORTACIÓN Y MÓVIL
+------------------------------------
+El periodo de seguimiento predeterminado es el 01/01/2027. Los extractos de diciembre de 2026 no estaban dañados: se excluían por estar fuera de ese periodo.
+
+En Importar:
+- Selecciona la cuenta de destino. La selección se mantiene al actualizar la pantalla.
+- Elige el Excel (.xlsx/.xlsm) o CSV. Saldo muestra el rango de fechas leído y distingue movimientos nuevos, duplicados, anteriores al periodo, posteriores al cierre, fechas/importes no válidos y otras divisas.
+- Si hay movimientos anteriores al inicio configurado, puedes marcar «Incluir también el historial anterior». Comprueba la vista previa y pulsa Importar solo si quieres guardar esos movimientos.
+- La ampliación se aplica únicamente al confirmar. Se adelantan el inicio general y, si corresponde, el inicio de la cuenta seleccionada. No se modifican las fechas de las demás cuentas. Si el saldo inicial de la cuenta se refería a una fecha posterior, se conserva como saldo real en la fecha anterior a su inicio original y el nuevo saldo inicial queda desconocido. Revisa los saldos anteriores con el extracto.
+- Si quieres comenzar exclusivamente el 01/01/2027, deja esa opción sin marcar. Puedes comprobar los datos de diciembre en la vista previa y cancelar, sin cambiar tu bóveda.
+- Se reconocen más variantes de encabezados de fecha, importe, concepto, saldo, comisiones y columnas de cargo/abono. Mejora la lectura de CSV con encabezados tras un título, delimitadores y UTF-16. Para Trade Republic, contrasta los importes y comprueba la opción de comisión/impuesto con el extracto real. Se mantienen los archivos en el dispositivo.
+
+En el iPhone se refuerzan los límites de ancho de los campos de fecha y mes, zonas de navegación, filtros, formularios, botones y tablas. Los formularios se apilan en pantallas estrechas para evitar solapamientos. Se conserva la impresión A4 y el diseño de escritorio.
+
+Face ID: Saldo sigue desbloqueando la bóveda con su contraseña cifrada. No se ha añadido un desbloqueo biométrico propio, que exigiría una integración criptográfica específica. Como alternativa opcional, iOS permite guardar la contraseña en su app Contraseñas y autocompletarla en Safari después de verificar Face ID. Añade manualmente una entrada con la URL de Saldo, usuario Saldo y la contraseña de tu bóveda (no tu contraseña Microsoft); activa Autocompletar Contraseñas en Ajustes > Face ID y código. Saldo mantiene el campo compatible con autocompletado y no almacena la contraseña en claro.
+
+Pruebas: se han leído extractos XLSX y CSV ficticios para Bankinter, Santander y Trade Republic, y CSV con columnas cargo/abono y UTF-16; se han probado las fechas de diciembre/enero, duplicados, ampliación explícita, preservación del saldo inicial, selección de cuenta y comprobaciones de sincronización existentes. No se ha probado el renderizado en un iPhone físico ni con extractos bancarios reales de esta cuenta.
 
 NUEVO: INICIO Y SINCRONIZACIÓN AUTOMÁTICA
 ----------------------------------------
