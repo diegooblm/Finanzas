@@ -1,14 +1,16 @@
-SALDO 1.3.0 + ONEDRIVE — FINANZAS PERSONALES
+SALDO 1.3.1 + ONEDRIVE — FINANZAS PERSONALES
 ===========================================
 Aplicación web progresiva (PWA): Windows e iPhone, con sincronización opcional de la bóveda cifrada en tu OneDrive personal. No usa un servidor propio de datos financieros.
 
-ACTUALIZACIÓN DESDE SALDO 1.1 O 1.2
+ACTUALIZACIÓN DESDE SALDO 1.1, 1.2 O 1.3
 ---------------------------------
+Corrección 1.3.1: se autoriza exclusivamente el host adicional my.microsoftpersonalcontent.com por HTTPS, tanto en el código de validación como en las políticas de seguridad del navegador y Vercel. Microsoft documenta el uso del dominio microsoftpersonalcontent.com para archivos de OneDrive personal. No se envían tokens a ese servidor ni se cambian permisos.
+
 Se conservan los datos locales, el formato de las bóvedas, la carpeta de OneDrive y la configuración de Microsoft Entra. No necesitas permisos nuevos, otra cuenta ni servicios de pago.
 
 1. Antes de actualizar, en los dos dispositivos que tengan una bóveda desbloqueable, usa Gestión > Privacidad y copias > Descargar copia cifrada. Guarda cada copia con un nombre que identifique el dispositivo.
 2. En el repositorio de GitHub que ya usa Vercel, sustituye los archivos por los del ZIP descomprimido en la raíz (NO subas el ZIP, ni extractos ni copias cifradas). Conserva la dirección de producción original.
-3. Espera al despliegue. Cierra y vuelve a abrir Saldo en los dos dispositivos o recarga dos veces. Debe aparecer v1.3.0 al pie de la pantalla de bloqueo y en Gestión > OneDrive. No borres datos de Safari, del navegador, de la app ni de OneDrive. Actualiza ambos dispositivos antes de sincronizar.
+3. Espera al despliegue. Cierra y vuelve a abrir Saldo en los dos dispositivos o recarga dos veces. Debe aparecer v1.3.1 al pie de la pantalla de bloqueo y en Gestión > OneDrive. No borres datos de Safari, del navegador, de la app ni de OneDrive. Actualiza ambos dispositivos antes de sincronizar.
 4. Abre primero el ordenador, desbloquea y pulsa Sincronizar en Gestión > OneDrive. Si tienes una autorización caducada, reconecta con la misma cuenta. Verifica que tus cifras y movimientos sean los correctos antes de continuar.
 5. En el iPhone, abre Saldo. Si ya hay una bóveda, desbloquéala. Si no, pulsa Conectar OneDrive e inicia sesión con la misma cuenta de Microsoft y el mismo Id. de aplicación. Saldo busca automáticamente la revisión más reciente. Solo introduce la contraseña de esa bóveda; no es necesario elegir una revisión o dispositivo.
 6. Comprueba los saldos y prueba un movimiento ficticio en un dispositivo. Espera al estado Sincronizado, comprueba el movimiento en el otro y luego bórralo y sincroniza.
