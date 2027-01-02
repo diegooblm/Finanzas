@@ -1,0 +1,68 @@
+SALDO 1.6.0 — PERSONALIZAR PAGOS DE WALLET SIN PERDER EL REGISTRO
+=================================================================
+ANTES DE EMPEZAR
+1. Guarda una copia cifrada de seguridad de Saldo y sincroniza los dos dispositivos.
+2. Publica el ZIP nuevo (incluye merchant-logos.js y enhancements.js). Comprueba v1.6.0 en PC e iPhone.
+3. No edites la automatización diaria de envío por correo ni el asunto/remitente configurados. Conserva movimientos.txt y los datos anteriores.
+4. Abre Atajos > Automatización > la de Trade Republic que empieza con When I tap / Receive transaction as input (la que ya registra Wallet). Mantén Run Immediately / Ejecutar inmediatamente.
+5. Estos pasos se configuran a mano en el iPhone. No es un atajo firmado ni se ha probado físicamente en iOS. Cuando el teléfono está bloqueado, las preguntas pueden no aparecer o requerir desbloqueo. El pago base se escribirá antes de mostrar preguntas, siempre que la automatización y el guardado original se ejecuten correctamente.
+
+PASO A — IDENTIFICADOR (ANTES DE LA ACCIÓN TEXT QUE YA TENÍAS)
+Añade estas acciones delante del bloque Text que contiene Merchant|Name|Amount|Current Date|Trade Republic, pero debajo de Receive transaction as input.
+  A1. Random Number / Número aleatorio: mínimo 100000000, máximo 999999999.
+  A2. Set Variable / Establecer variable: Azar1 (valor = resultado Random Number anterior).
+  A3. Random Number / Número aleatorio: mínimo 100000000, máximo 999999999.
+  A4. Set Variable: Azar2 (valor = segundo número aleatorio).
+  A5. Text / Texto: inserta la variable Azar1, escribe un guion y añade la variable Azar2.
+      [Azar1]-[Azar2]
+  A6. Set Variable: IDPago (valor = texto del paso A5).
+En este documento, [nombre] representa una variable que debes insertar desde el selector azul de Atajos. NO escribas los corchetes ni el nombre como texto literal.
+
+PASO B — GUARDADO ORIGINAL
+En el bloque Text que ya tenías, añade una barra vertical final | y la variable IDPago. El resto queda igual:
+  [Merchant]|[Name]|[Amount]|[Current Date]|Trade Republic|[IDPago]
+Mantén el mismo formato de fecha e importe que ya te funcionaba. No cambies Merchant, Name, Amount, Current Date ni el nombre de la tarjeta si ya eran correctos.
+Ejemplo ficticio de salida:
+  Mercadona|Mercadona|15,26 €|2 Jan 2027 at 12:00|Trade Republic|123456789-987654321
+Mantén inmediatamente después tu acción existente para añadir el texto a movimientos.txt (Append to Text File / Añadir a archivo de texto). Comprueba que su entrada sigue siendo el texto del paso B y que cada registro va en una línea nueva. La ruta debe ser exactamente la que ya funciona. No uses Save File con sobrescritura, pues borraría las operaciones anteriores.
+IMPORTANTE: TODAS LAS ACCIONES QUE PREGUNTAN AL USUARIO VAN DESPUÉS DE ESTA ESCRITURA.
+
+PASO C — CATEGORÍA OPCIONAL
+  C1. Añade List / Lista. Escribe una entrada por elemento. Propuesta (puedes copiar los nombres de tus propias categorías de Saldo):
+      Automática
+      Alimentación
+      Vehículo
+      Transporte
+      Vivienda
+      Ocio
+      Compras personales
+      Educación
+      Salud
+      Suscripciones
+      Impuestos
+      Seguros
+      Otros gastos
+  C2. Choose from List / Elegir de la lista: selecciona como entrada la lista anterior. Pregunta: ¿En qué categoría guardo este pago? Desactiva Select Multiple / Seleccionar varios.
+  C3. Set Variable: CatPago (valor = elemento elegido).
+Si quieres que Saldo use sus reglas, selecciona Automática. Para usar una categoría nueva, primero debe existir en Saldo (Más > Ajustes > Categorías); pon el nombre en esta lista.
+
+PASO D — CONCEPTO OPCIONAL
+  D1. Ask for Input / Solicitar entrada: tipo Text. Pregunta: Concepto adicional (opcional). Default Answer / Respuesta por omisión: - (guion).
+  D2. URL Encode / Codificar URL (modo Encode / Codificar): entrada = Provided Input, la respuesta de D1. Esto evita que barras verticales y otros caracteres rompan el formato.
+  D3. Set Variable: NotaPago (valor = texto codificado).
+Puedes dejar el guion para no personalizar el concepto. Si cancelas alguna pregunta o no aparece, el registro base ya se ha guardado; no hace falta completarlas para que el pago se anote.
+
+PASO E — GUARDADO DEL DETALLE
+  E1. Nuevo Text / Texto:
+      SALDO-INFO|[IDPago]|[CatPago]|[NotaPago]
+  E2. Append to Text File / Añadir a archivo de texto: entrada = texto E1, exactamente la misma ubicación y el mismo archivo movimientos.txt que en el paso B, una línea nueva. Comprueba que no se sobrescribe.
+Ejemplo:
+  SALDO-INFO|123456789-987654321|Alimentación|Compra%20semanal
+Si elegiste Automática y dejaste el guion, Saldo ignora esta línea y mantiene sus reglas.
+No hace falta modificar el atajo que envía el archivo diariamente a Outlook.
+
+PRUEBA
+Utiliza el siguiente pago real con Wallet y, si el iPhone muestra las preguntas, elige una categoría y/o añade un concepto. Comprueba el archivo con Archivos: tiene una línea principal y, si contestaste, una línea SALDO-INFO con el mismo ID. El archivo puede tener líneas de la versión antigua; se conservarán.
+Cuando llegue el correo (o ejecuta manualmente tu atajo de envío al acabar la prueba), abre Saldo > Importar y correo > Avisos de correo > Consultar/Actualizar avisos según el botón disponible. Revisa y confirma el pago una sola vez. Si el detalle se recibe en otro correo después de confirmarlo, Saldo presenta una actualización del movimiento existente, sin volver a sumar el importe; selecciónala y confirma solo si quieres aplicarla.
+La categoría automática sigue siendo útil para comercios con reglas conocidas; no es necesario responder a cada pago.
+No elimines el archivo acumulado ni crees un segundo atajo de captura duplicado. Si la nueva automatización te resulta incómoda, puedes volver a las cinco columnas y quitar las acciones nuevas: Saldo sigue siendo compatible.
