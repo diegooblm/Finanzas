@@ -271,3 +271,56 @@ body{background:linear-gradient(155deg,#e5eff9 0%,#f2f6fa 44%,#f5f8fb 100%)}main
 @media screen and (max-width:370px){.sidebar{inset:auto 5px calc(5px + env(safe-area-inset-bottom,0px)) 5px}.sidebar nav button{font-size:.59rem}.wealth-actions{gap:3px}.wealth-actions button{font-size:.69rem}.wealth-amount{font-size:2.05rem}.home-period input{max-width:145px}.recent-row{grid-template-columns:28px minmax(0,1fr) auto}.recent-icon{width:28px;height:28px}}
 @media screen{.analytics-total{display:flex;flex-direction:column;gap:4px;margin:0 0 20px}.analytics-total small{color:var(--muted);font-size:.84rem}.analytics-total strong{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:770;letter-spacing:-.05em}.analytics-main .donut{width:230px;height:230px}.analytics-main .donut-center{width:175px;height:175px}.analytics-main .donut-center strong{font-size:1.35rem}}
 @media screen and (max-width:370px){.analytics-main .donut{width:190px;height:190px}.analytics-main .donut-center{width:140px;height:140px}}
+
+/* Saldo 1.5.1: two primary destinations, secondary actions in the header. */
+@media screen{
+  .topbar{position:relative;z-index:5;align-items:center}
+  .top-actions{align-items:center;gap:8px}
+  .top-menu{position:relative;min-width:0;flex-shrink:0}
+  .top-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font-weight:650;white-space:nowrap;box-shadow:0 2px 6px #20395406}
+  .top-menu>summary::-webkit-details-marker{display:none}
+  .top-menu[open]>summary{background:#e5eff9;border-color:#c9dcee}
+  .top-menu-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(252px,calc(100vw - 32px));padding:6px;border:1px solid #dfe8f1;background:#fff;border-radius:16px;box-shadow:0 10px 35px #20395423;z-index:40}
+  .top-menu-panel button,.top-menu-panel #mobile-lock{display:flex;width:100%;min-height:44px;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;font-size:.88rem;font-weight:600;white-space:normal;box-shadow:none}
+  .top-menu-panel button:hover,.top-menu-panel button.active{background:#e8f1fa;color:#1b5b98}
+  .top-menu-panel button>span{display:inline-flex;justify-content:center;width:22px;flex-shrink:0;font-size:1.13rem;color:#597b9b}
+  .daily-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .daily-metrics .stat-wide{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+  .daily-metrics .stat-wide .stat-icon{margin-bottom:12px}
+  .daily-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .daily-actions button{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
+  .daily-actions small{font-weight:500;color:var(--muted)}
+  .daily-sections{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:15px}
+  .daily-side{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;min-width:0}
+  .daily-tx-count{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;font-size:.81rem;color:var(--muted);margin:2px 0 7px}
+  .daily-tx-count .text-btn{font-size:.8rem}
+  .wealth-overview{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:15px}
+  .wealth-update{margin-top:22px}
+  .wealth-update button{max-width:100%;white-space:normal}
+}
+@media screen and (max-width:1050px){
+  .daily-sections,.wealth-overview{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:700px){
+  .sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .sidebar nav button{font-size:.85rem;min-height:56px;gap:3px}
+  .sidebar nav button span{font-size:1.35rem}
+  .topbar>div:first-child{min-width:0;flex:1 1 auto}
+  .topbar .top-actions{display:flex;flex-wrap:nowrap;flex:0 0 auto;width:auto;gap:6px}
+  .topbar .top-actions>button{width:auto;min-height:44px;padding:10px 12px}
+  .top-menu>summary{padding:10px 12px}
+  .daily-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .daily-metrics .stat-wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+  .daily-metrics .stat-wide .stat-icon{margin:0}
+  .daily-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+  .daily-actions button{font-size:.85rem;min-width:0;padding:9px}
+  .daily-actions small{font-size:.72rem;width:100%}
+  .daily-sections,.daily-side,.wealth-overview{gap:12px}
+  .wealth-update button{width:100%}
+}
+@media screen and (max-width:370px){
+  .topbar{flex-wrap:wrap}
+  .topbar>div:first-child{flex-basis:100%}
+  .topbar .top-actions{flex:1 1 auto;justify-content:flex-end}
+  .sidebar nav button{font-size:.79rem}
+}
